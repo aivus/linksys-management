@@ -1,3 +1,5 @@
-# Linksys Management
+# "bad argument #4 to 'ipaddress' (number expected, got nil)" error
 
-This repo uses the library [reujab/linksys](https://github.com/reujab/linksys) to interact with the Linksys router.
+Fix of `bad argument #4 to 'ipaddress' (number expected, got nil)` error from `GetPortRangeForwardingRules` call
+
+Override all the rules of port range forwarding with empty array by callig `SetPortRangeForwardingRules` with empty array

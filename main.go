@@ -17,11 +17,16 @@ func main() {
 		return
 	}
 
-	err = client.MakeRequest("core/Reboot", nil, nil)
+	var resp map[string]interface{}
+	err = client.MakeRequest("firewall/SetPortRangeForwardingRules", map[string]interface{}{
+		"rules": []interface{}{},
+	}, resp)
 	if err != nil {
-		log.Fatalf("Failed to reboot router: %v", err)
+		log.Fatalf("Error: %v", err)
 		return
 	}
 
-	fmt.Println("Router reboot initiated successfully.")
+	fmt.Printf("Response: %+v\n", resp)
+
+	fmt.Println("Done")
 }
